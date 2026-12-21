@@ -67,8 +67,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Aplicar estilos iniciales de ocultación de forma segura por JS 
   // para evitar fallos si el usuario no tiene JS activado
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   revealElements.forEach(el => {
-    if (el) {
+    if (el && !reduceMotion) {
       el.style.opacity = '0';
       el.style.transform = 'translateY(30px)';
       el.style.transition = 'opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
@@ -126,31 +127,50 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5. Interactividad de Pestañas de la Suite ERP PSKloud
-  const tabButtons = document.querySelectorAll('.ps-tab-btn');
-  const tabPanes = document.querySelectorAll('.ps-tab-pane');
+  // 5. Pestañas (cada grupo .ps-tabs-container es independiente; accesibles por teclado)
+  document.querySelectorAll('.ps-tabs-container').forEach(group => {
+    const btns = Array.from(group.querySelectorAll('.ps-tab-btn'));
+    const panes = Array.from(group.querySelectorAll('.ps-tab-pane'));
 
-  tabButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Remover clase activa de todos los botones en esta sección
-      tabButtons.forEach(b => b.classList.remove('active'));
-      // Añadir clase activa al botón presionado
-      btn.classList.add('active');
-
-      const targetTabId = btn.getAttribute('data-tab');
-
-      // Ocultar todos los paneles
-      tabPanes.forEach(pane => {
-        pane.classList.remove('active');
+    const activate = (btn, focus) => {
+      btns.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
       });
+      panes.forEach(p => p.classList.toggle('active', p.id === btn.getAttribute('data-tab')));
+      if (focus) btn.focus();
+    };
 
-      // Mostrar el panel seleccionado con animación (definida en CSS)
-      const activePane = document.getElementById(targetTabId);
-      if (activePane) {
-        activePane.classList.add('active');
-      }
+    btns.forEach((btn, i) => {
+      btn.addEventListener('click', () => activate(btn, false));
+      btn.addEventListener('keydown', e => {
+        let n = null;
+        if (e.key === 'ArrowRight') n = (i + 1) % btns.length;
+        else if (e.key === 'ArrowLeft') n = (i - 1 + btns.length) % btns.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = btns.length - 1;
+        if (n !== null) { e.preventDefault(); activate(btns[n], true); }
+      });
     });
   });
+
+  // 5b. Menú móvil
+  const navToggle = document.getElementById('nav-toggle');
+  const navMenu = document.getElementById('navbar-menu');
+  if (navToggle && navMenu) {
+    const setNav = open => {
+      navMenu.classList.toggle('open', open);
+      navToggle.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+    navToggle.addEventListener('click', () => setNav(!navMenu.classList.contains('open')));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNav(false)));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setNav(false); });
+    window.addEventListener('resize', () => { if (window.innerWidth > 768) setNav(false); });
+  }
 
   // 6. Agregar la Suite PSKloud al Intersection Observer de Scroll
   const psSuiteHeader = document.getElementById('pskloud-suite-title');

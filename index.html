@@ -6,11 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO Meta Tags -->
-  <title>Synaptic Tech | Infraestructura TI, Sistemas ERP & Analítica de Alta Disponibilidad</title>
+  <title>Synaptic Tech | Infraestructura TI, ERP y Analítica en Colombia</title>
   <meta name="description"
-    content="Propuesta de servicios e infraestructura tecnológica liderada por el Ing. Oscar J. Cerra Flórez. Soluciones avanzadas en Proxmox, ERP PSKloud, Seguridad Perimetral e Inteligencia de Negocios en Colombia.">
+    content="Infraestructura TI, virtualización, ERP PSKloud, seguridad perimetral e inteligencia de negocios para empresas en Colombia.">
   <meta name="keywords"
     content="Synaptic Tech, Oscar Cerra, Infraestructura TI, Proxmox, VMware ESXi, ERP PSKloud, EcoMetrix, Power BI, Seguridad Perimetral, VPN, VLAN, POS Premium, Colombia, Barranquilla">
+  <link rel="canonical" href="https://synaptictech.co/">
+  <meta name="theme-color" content="#08090d">
   <meta name="author" content="Ing. Oscar J. Cerra Flórez">
 
   <!-- Vista previa al compartir el link -->
@@ -25,6 +27,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Organization","name":"Synaptic Tech","url":"https://synaptictech.co/","logo":"https://synaptictech.co/images/synaptic-logo.webp","email":"contacto@synaptictech.co","telephone":"+57 302 858 8838","founder":{"@type":"Person","name":"Oscar J. Cerra Flórez"},"address":{"@type":"PostalAddress","addressLocality":"Barranquilla","addressCountry":"CO"},"areaServed":"CO","description":"Infraestructura TI, sistemas ERP e inteligencia de negocios en Colombia."}
+  </script>
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 
@@ -33,6 +39,7 @@
 </head>
 
 <body>
+  <a href="#hero" class="skip-link">Saltar al contenido</a>
 
   <!-- ==========================================================================
        CABECERA (HEADER)
@@ -79,7 +86,9 @@
         <span class="logo-text">Synaptic Tech</span>
       </a>
 
-      <nav id="navbar-menu">
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navbar-menu"><span></span><span></span><span></span></button>
+
+      <nav id="navbar-menu" aria-label="Principal">
         <ul class="nav-menu">
           <li><a href="#hero" class="nav-link">Inicio</a></li>
           <li><a href="#ecosistema" class="nav-link">Ecosistema</a></li>
@@ -120,7 +129,8 @@
 
       <div class="hero-canvas-container" id="canvas-container">
         <div class="canvas-glow"></div>
-        <canvas id="logo3d-canvas"></canvas>
+        <img class="hero-logo-fallback" src="images/synaptic-logo.webp" alt="Synaptic Tech" width="640" height="597" fetchpriority="high">
+        <canvas id="logo3d-canvas" aria-hidden="true"></canvas>
       </div>
     </div>
   </section>
@@ -215,7 +225,7 @@
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
               <span>Integración de la solución métrica avanzada y de gestión corporativa <a
-                  href="https://ecometrix.app/" target="_blank"
+                  href="https://ecometrix.app/" target="_blank" rel="noopener noreferrer"
                   style="color: var(--color-accent); text-decoration: underline; font-weight: 700;">EcoMetrix</a>.</span>
             </li>
             <li class="service-item">
@@ -230,7 +240,7 @@
             <span class="tech-tag">PSKloud</span>
             <span class="tech-tag">Odoo</span>
             <span class="tech-tag">Siesa</span>
-            <a href="https://ecometrix.app/" target="_blank" class="tech-tag"
+            <a href="https://ecometrix.app/" target="_blank" rel="noopener noreferrer" class="tech-tag"
               style="text-decoration: none;">EcoMetrix</a>
           </div>
         </div>
@@ -338,8 +348,8 @@
 
       <!-- Pestañas Interactivas (Tabs) -->
       <div class="ps-tabs-container">
-        <div class="ps-tabs-header">
-          <button class="ps-tab-btn active" data-tab="tab-web">
+        <div class="ps-tabs-header" role="tablist">
+          <button class="ps-tab-btn active" data-tab="tab-web" role="tab" id="btn-tab-web" aria-controls="tab-web" aria-selected="true" tabindex="0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" class="tab-icon">
               <circle cx="12" cy="12" r="10"></circle>
@@ -349,7 +359,7 @@
             </svg>
             Soluciones WEB (Cloud)
           </button>
-          <button class="ps-tab-btn" data-tab="tab-desktop">
+          <button class="ps-tab-btn" data-tab="tab-desktop" role="tab" id="btn-tab-desktop" aria-controls="tab-desktop" aria-selected="false" tabindex="-1">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" class="tab-icon">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
@@ -358,7 +368,7 @@
             </svg>
             Soluciones DESKTOP
           </button>
-          <button class="ps-tab-btn" data-tab="tab-elegal">
+          <button class="ps-tab-btn" data-tab="tab-elegal" role="tab" id="btn-tab-elegal" aria-controls="tab-elegal" aria-selected="false" tabindex="-1">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" class="tab-icon">
               <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -373,7 +383,7 @@
 
         <div class="ps-tabs-content">
           <!-- PANE: SOLUCIONES WEB -->
-          <div class="ps-tab-pane active" id="tab-web">
+          <div class="ps-tab-pane active" id="tab-web" role="tabpanel" aria-labelledby="btn-tab-web">
             <div class="ps-grid">
 
               <!-- Card: Administrativo Full -->
@@ -429,7 +439,7 @@
           </div>
 
           <!-- PANE: SOLUCIONES DESKTOP -->
-          <div class="ps-tab-pane" id="tab-desktop">
+          <div class="ps-tab-pane" id="tab-desktop" role="tabpanel" aria-labelledby="btn-tab-desktop">
             <div class="ps-grid">
 
               <!-- Card: Administrativo & POS Desktop -->
@@ -468,7 +478,7 @@
           </div>
 
           <!-- PANE: DOCUMENTOS ELECTRÓNICOS -->
-          <div class="ps-tab-pane" id="tab-elegal">
+          <div class="ps-tab-pane" id="tab-elegal" role="tabpanel" aria-labelledby="btn-tab-elegal">
             <div class="ps-grid">
 
               <!-- Card: Facturación DIAN -->
@@ -518,8 +528,8 @@
 
       <!-- Tabs -->
       <div class="ps-tabs-container">
-        <div class="ps-tabs-header">
-          <button class="ps-tab-btn active" data-tab="tab-sat" onclick="switchEquipoTab(this,'tab-sat')">
+        <div class="ps-tabs-header" role="tablist">
+          <button class="ps-tab-btn active" data-tab="tab-sat" role="tab" id="btn-tab-sat" aria-controls="tab-sat" aria-selected="true" tabindex="0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" class="tab-icon">
               <rect x="2" y="3" width="20" height="14" rx="2"></rect>
@@ -528,7 +538,7 @@
             </svg>
             SAT
           </button>
-          <button class="ps-tab-btn" data-tab="tab-digitalpos" onclick="switchEquipoTab(this,'tab-digitalpos')">
+          <button class="ps-tab-btn" data-tab="tab-digitalpos" role="tab" id="btn-tab-digitalpos" aria-controls="tab-digitalpos" aria-selected="false" tabindex="-1">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" class="tab-icon">
               <rect x="2" y="3" width="20" height="14" rx="2"></rect>
@@ -537,7 +547,7 @@
             </svg>
             Digital POS
           </button>
-          <button class="ps-tab-btn" data-tab="tab-jaltech" onclick="switchEquipoTab(this,'tab-jaltech')">
+          <button class="ps-tab-btn" data-tab="tab-jaltech" role="tab" id="btn-tab-jaltech" aria-controls="tab-jaltech" aria-selected="false" tabindex="-1">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" class="tab-icon">
               <rect x="2" y="3" width="20" height="14" rx="2"></rect>
@@ -551,7 +561,7 @@
         <div class="ps-tabs-content">
 
           <!-- PANE: SAT -->
-          <div class="ps-tab-pane active" id="tab-sat">
+          <div class="ps-tab-pane active" id="tab-sat" role="tabpanel" aria-labelledby="btn-tab-sat">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;">
 
               <div
@@ -654,7 +664,7 @@
           </div>
 
           <!-- PANE: DIGITAL POS -->
-          <div class="ps-tab-pane" id="tab-digitalpos">
+          <div class="ps-tab-pane" id="tab-digitalpos" role="tabpanel" aria-labelledby="btn-tab-digitalpos">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;">
 
               <div
@@ -807,7 +817,7 @@
           </div>
 
           <!-- PANE: JALTECH -->
-          <div class="ps-tab-pane" id="tab-jaltech">
+          <div class="ps-tab-pane" id="tab-jaltech" role="tabpanel" aria-labelledby="btn-tab-jaltech">
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;">
 
               <div
@@ -914,14 +924,6 @@
       </p>
     </div>
   </section>
-  <script>
-    function switchEquipoTab(btn, tabId) {
-      document.querySelectorAll('#equipos-pos .ps-tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('#equipos-pos .ps-tab-pane').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById(tabId).classList.add('active');
-    }
-  </script>
 
   <!-- ==========================================================================
        SECCIÓN: SOLUCIONES POS Y LICENCIAMIENTO
@@ -1005,7 +1007,7 @@
 
           <!-- Slider Interactivo -->
           <div style="margin: 15px 0 20px 0;">
-            <input type="range" id="finance-slider" min="20" max="60" value="30" step="5"
+            <input type="range" id="finance-slider" aria-label="Porcentaje de cuota inicial" min="20" max="60" value="30" step="5"
               style="width:100%; accent-color: var(--color-accent); cursor: pointer;">
             <div
               style="display:flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-text-muted); margin-top: 4px;">
@@ -1076,7 +1078,7 @@
           </div>
           <h3 class="adv-title">Monitoreo de Métricas</h3>
           <p class="adv-desc">
-            La inclusión nativa de capas analíticas avanzadas como <a href="https://ecometrix.app/" target="_blank"
+            La inclusión nativa de capas analíticas avanzadas como <a href="https://ecometrix.app/" target="_blank" rel="noopener noreferrer"
               style="color: var(--color-accent); text-decoration: underline; font-weight: 700;">EcoMetrix</a> asegura
             visibilidad contable y gerencial en tiempo real, facilitando la toma de decisiones informadas.
           </p>
@@ -1248,7 +1250,7 @@
 
   <!-- Botón flotante WhatsApp -->
   <a href="https://wa.me/573028588838?text=Hola%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20los%20servicios%20de%20Synaptic%20Tech."
-    target="_blank" id="whatsapp-float" aria-label="Contactar por WhatsApp"
+    target="_blank" rel="noopener noreferrer" id="whatsapp-float" aria-label="Contactar por WhatsApp"
     style="position:fixed;bottom:28px;right:28px;z-index:9999;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.5);transition:transform 0.2s ease;text-decoration:none;"
     onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'"><svg
       xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="white">
@@ -1257,12 +1259,12 @@
     </svg></a>
 
   <!-- Scripts -->
-  <!-- Enlace CDN Three.js oficial estable -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Three.js r128 autoalojado; se carga diferido y el logo tiene imagen de respaldo -->
+  <script defer src="js/vendor/three.min.js"></script>
   <!-- Lógica de animación del logo y visualización -->
-  <script src="js/logo3d.js"></script>
+  <script defer src="js/logo3d.js"></script>
   <!-- Lógica general e interactividad de la página -->
-  <script src="js/main.js"></script>
+  <script defer src="js/main.js"></script>
 </body>
 
 </html>
