@@ -190,3 +190,15 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(psTabsContainer);
   }
 });
+
+
+// Antispam: bloquea envíos inmediatos (bots) o con el campo trampa lleno
+(function () {
+  const form = document.getElementById('main-contact-form');
+  if (!form) return;
+  const loadedAt = Date.now();
+  form.addEventListener('submit', e => {
+    const trap = form.querySelector('input[name="_gotcha"]');
+    if ((trap && trap.value) || Date.now() - loadedAt < 3000) e.preventDefault();
+  });
+})();

@@ -1206,25 +1206,30 @@
       <form class="contact-form" id="main-contact-form" action="https://formspree.io/f/mnjryrqp" method="POST">
         <input type="hidden" name="_subject" value="Nueva solicitud - Synaptic Tech">
         <input type="hidden" name="_next" value="https://synaptictech.co/#contacto">
+        <!-- Antispam: campo trampa (Formspree descarta envíos donde _gotcha tiene valor) -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="form-website">No llenar este campo</label>
+          <input type="text" id="form-website" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
         <div class="form-group">
           <label class="form-label" for="form-name">Nombre Completo</label>
-          <input type="text" id="form-name" name="name" class="form-input" placeholder="Ej. Juan Pérez" required>
+          <input type="text" id="form-name" name="name" class="form-input" maxlength="100" autocomplete="name" placeholder="Ej. Juan Pérez" required>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="form-email">Correo Electrónico</label>
-          <input type="email" id="form-email" name="email" class="form-input" placeholder="nombre@empresa.com" required>
+          <input type="email" id="form-email" name="email" class="form-input" maxlength="120" autocomplete="email" placeholder="nombre@empresa.com" required>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="form-subject">Servicio de Interés</label>
-          <input type="text" id="form-subject" name="subject" class="form-input"
+          <input type="text" id="form-subject" name="subject" class="form-input" maxlength="150"
             placeholder="Ej. Combo POS Premium / Auditoría Proxmox" required>
         </div>
 
         <div class="form-group">
           <label class="form-label" for="form-message">Mensaje / Requerimientos</label>
-          <textarea id="form-message" name="message" class="form-textarea"
+          <textarea id="form-message" name="message" class="form-textarea" maxlength="2000"
             placeholder="Describe brevemente tus necesidades tecnológicas..." required></textarea>
         </div>
 
