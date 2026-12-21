@@ -6,16 +6,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('canvas-container');
   if (!container) return;
 
-  // Respaldo: si Three.js no cargó, WebGL no existe o el usuario prefiere
-  // menos movimiento, se queda la imagen estática del logo.
+  // Respaldo: si Three.js no cargó, o WebGL no existe, se queda la imagen estática del logo.
   const canvas = document.getElementById('logo3d-canvas');
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let hasWebGL = false;
   try {
     const t = document.createElement('canvas');
     hasWebGL = !!(window.WebGLRenderingContext && (t.getContext('webgl') || t.getContext('experimental-webgl')));
   } catch (e) { hasWebGL = false; }
-  if (typeof THREE === 'undefined' || !hasWebGL || reduceMotion) return;
+  if (typeof THREE === 'undefined' || !hasWebGL) return;
   container.classList.add('webgl-ready');
   
   // 1. Inicialización de la Escena, Cámara y Renderizador
