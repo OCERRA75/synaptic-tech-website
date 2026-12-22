@@ -1032,6 +1032,7 @@
             <span class="finance-label">Modalidad de Pago:</span>
             <span class="finance-value" style="color: #ffffff;">Cuotas Mensuales Fijas</span>
           </div>
+          <p class="finance-note">Simulación de referencia. Las condiciones y valores finales se confirman en la cotización y el financiamiento está sujeto a estudio y aprobación de crédito.</p>
         </div>
       </div>
     </div>
@@ -1236,6 +1237,11 @@
             placeholder="Describe brevemente tus necesidades tecnológicas..." required></textarea>
         </div>
 
+        <div class="form-consent">
+          <input type="checkbox" id="form-consent" name="consentimiento_datos" value="Acepta tratamiento de datos" required>
+          <label for="form-consent">Autorizo el tratamiento de mis datos personales según la <a href="privacidad.html" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>.</label>
+        </div>
+
         <button type="submit" class="submit-btn" id="btn-submit-contact-form">Enviar Solicitud</button>
       </form>
     </div>
@@ -1247,11 +1253,11 @@
   <footer>
     <div class="container footer-content">
       <a href="#" class="footer-logo" id="footer-logo-link">
-        <img src="images/logo_transparent.png" alt="Synaptic Tech Logo"
+        <img src="images/synaptic-logo-sm.webp" alt="Synaptic Tech Logo" width="59" height="55" loading="lazy"
           style="height: 55px; object-fit: contain; filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.25));">
       </a>
       <p class="footer-text" id="footer-copyright-notice">
-        &copy; 2026 Synaptic Tech. Todos los derechos reservados. | En alianza con <a href="#">Sysworlds Technology</a>.
+        &copy; 2026 Synaptic Tech. Todos los derechos reservados. | En alianza con <a href="#">Sysworlds Technology</a>. | <a href="privacidad.html">Política de privacidad</a>
       </p>
     </div>
   </footer>
@@ -1273,6 +1279,9 @@
   <script defer src="js/logo3d.js"></script>
   <!-- Lógica general e interactividad de la página -->
   <script defer src="js/main.js"></script>
+  <!-- Vercel Web Analytics (sin cookies; se activa en el panel de Vercel) -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 
 </html>
